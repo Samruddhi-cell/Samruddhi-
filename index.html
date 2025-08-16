@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samruddhi R Malaghan | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0e0f13;
+      --card: #14161c;
+      --muted: #aab1c0;
+      --text: #e8ecf3;
+      --brand: #7c5cff;
+      --brand-2: #21d4fd;
+      --accent: #16a34a;
+      --ring: rgba(124, 92, 255, 0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 80% -20%, rgba(33,212,253,.08), transparent 60%),
+                  radial-gradient(1200px 800px at -10% 110%, rgba(124,92,255,.08), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Layout */
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(14,15,19,.85), rgba(14,15,19,.6) 70%, transparent);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 0; 
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+    .brand .logo { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 4px rgba(124,92,255,.15); display: grid; place-items: center; font-weight: 800; }
+    .brand .logo span { color: white; }
+
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a { padding: 8px 12px; border-radius: 10px; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { background: rgba(124,92,255,.12); color: var(--text); }
+
+    .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 22px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 30px; }
+    .hero-inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card.padded { padding: 26px; }
+
+    .kicker { text-transform: uppercase; font-size: 12px; letter-spacing: .18em; color: var(--muted); margin-bottom: 12px; }
+    .title { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 0 0 14px; font-weight: 800; }
+    .title .grad { background: linear-gradient(135deg, var(--brand-2), var(--brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subtitle { color: var(--muted); font-size: 16px; }
+
+    .hero-quick { display: grid; gap: 8px; margin-top: 18px; }
+    .hero-quick a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); width: fit-content; }
+    .hero-quick a:hover { box-shadow: 0 0 0 4px var(--ring); }
+
+    .avatar { aspect-ratio: 1 / 1; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); overflow: hidden; background: radial-gradient(200px 200px at 70% 20%, rgba(124,92,255,.25), transparent 60%), #0b0c10; display: grid; place-items: center; }
+    .avatar .placeholder { font-size: 46px; opacity: .6; }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    section .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    section h2 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+    .pill { font-size: 12px; color: var(--muted); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 6px 10px; }
+
+    /* Grid cards */
+    .grid { display: grid; gap: 16px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .list { display: grid; gap: 10px; }
+
+    .edu-item, .proj, .skill, .chip { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px; }
+    .edu-item h3, .proj h3 { margin: 0 0 6px; font-size: 16px; }
+    .edu-item p, .proj p, .small { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 12px; color: var(--muted); padding: 6px 10px; border: 1px dashed rgba(255,255,255,.18); border-radius: 999px; }
+
+    .proj-footer { display: flex; gap: 10px; margin-top: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-size: 14px; }
+    .btn:hover { box-shadow: 0 0 0 4px var(--ring); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    form { display: grid; gap: 10px; }
+    .field { display: grid; gap: 6px; }
+    label.small { font-size: 12px; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--text); }
+    textarea { min-height: 120px; resize: vertical; }
+    .submit { cursor: pointer; background: linear-gradient(135deg, var(--brand-2), var(--brand)); border: none; color: white; font-weight: 700; }
+
+    footer { padding: 28px 0 40px; color: var(--muted); text-align: center; font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner, .contact-grid { grid-template-columns: 1fr; }
+      .grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-block; }
+      .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+      .brand .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <div class="logo" aria-hidden="true"><span>SRM</span></div>
+        <div>
+          <div>Samruddhi R Malaghan</div>
+          <div class="small" style="color:var(--muted)">Student • Web Enthusiast</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#training">Training</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="card padded">
+          <div class="kicker">Hello, I'm</div>
+          <h1 class="title">Samruddhi <span class="grad">R Malaghan</span></h1>
+          <p class="subtitle">Postgraduate student at DSATM (pursuing) with a strong interest in front‑end development and user‑friendly design. I enjoy building clean interfaces and learning by doing.</p>
+
+          <div class="hero-quick">
+            <a href="mailto:samruddhimalaghan22@gmail.com" class="btn" aria-label="Email Samruddhi"><i class="fa-solid fa-envelope"></i> samruddhimalaghan22@gmail.com</a>
+            <a href="tel:+918088828305" class="btn" aria-label="Call Samruddhi"><i class="fa-solid fa-phone"></i> +91 80888 28305</a>
+            <a href="#contact" class="btn" aria-label="Jump to contact form"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+          </div>
+        </div>
+        <div class="avatar card" aria-label="Profile image placeholder">
+          <!-- Replace with an actual photo if available -->
+          <div class="placeholder"><i class="fa-solid fa-user"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-head">
+        <h2>About</h2>
+        <span class="pill">Career Objective</span>
+      </div>
+      <div class="card padded">
+        <p>
+          To secure an exciting position in a respected company where I can use my skills, learn, and grow while being creative and helpful.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-head">
+        <h2>Education</h2>
+        <span class="pill">Academic Summary</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="edu-item">
+          <h3>Postgraduate (Pursuing)</h3>
+          <p>Dayananda Sagar Academy of Technology & Management (DSATM)</p>
+          <p class="small">Status: Pursuing</p>
+        </div>
+        <div class="edu-item">
+          <h3>Undergraduate (2024)</h3>
+          <p>JSS College, Dharwad</p>
+          <p class="small">Aggregate: 3539 • Distinction</p>
+        </div>
+        <div class="edu-item">
+          <h3>PUC / XII (2021)</h3>
+          <p>Vidyaniketan PU Science College, Hubli</p>
+          <p class="small">Marks: 525 • Distinction</p>
+        </div>
+        <div class="edu-item">
+          <h3>SSLC / 10th (2019)</h3>
+          <p>Smt. Kamalabai M. N. School, Mantur</p>
+          <p class="small">Marks: 402 • First Class</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <span class="pill">Core & Technical</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card padded">
+          <h3 style="margin-top:0">Core Competencies</h3>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">Analytical Thinking</span>
+            <span class="tag">Critical Thinking (EQ)</span>
+            <span class="tag">Design Thinking</span>
+            <span class="tag">Time Management</span>
+          </div>
+        </div>
+        <div class="card padded">
+          <h3 style="margin-top:0">Technical Competencies</h3>
+          <div class="tags" style="margin-top:10px">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript (Basic)</span>
+            <span class="tag">Java (Basic)</span>
+            <span class="tag">C (Basic)</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Windows</span>
+            <span class="tag">Linux (Basic)</span>
+            <span class="tag">Canva</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Internship -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects & Internship</h2>
+        <span class="pill">Hands-on Work</span>
+      </div>
+      <div class="grid cols-2">
+        <article class="proj">
+          <h3>Website Product Page Design – Mulla Industries</h3>
+          <p class="small"><strong>Internship</strong> • 6 Months • Team Size: 4</p>
+          <p>Worked on designing product visuals and layout for the company’s website using Canva. Focused on improving the UI and maintaining brand consistency across the product pages.</p>
+          <ul class="small" style="margin:10px 0 0 18px">
+            <li>Designed banners and product visuals to enhance user appeal.</li>
+            <li>Collaborated with team to refine layout and content structure.</li>
+          </ul>
+          <div class="proj-footer">
+            <a class="btn" href="https://mullaindustries.com" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Site</a>
+            <span class="btn" aria-label="Design tool used"><i class="fa-solid fa-palette"></i> Canva</span>
+          </div>
+        </article>
+
+        <article class="proj">
+          <h3>Event Management System (Mini Project)</h3>
+          <p class="small">3 Months • Team Size: 4</p>
+          <p>Built a simple web application to create, manage, and register for events with basic admin and user functionalities. Contributed to front‑end design and event registration flow.</p>
+          <div class="tags" style="margin-top:8px">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Training / Workshops -->
+    <section id="training">
+      <div class="section-head">
+        <h2>Training & Workshops</h2>
+        <span class="pill">Upskilling</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card padded">
+          <h3 style="margin-top:0">Responsive Web Development</h3>
+          <p class="small">Completed training on building responsive and user‑friendly websites using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="card padded">
+          <h3 style="margin-top:0">Linux Basics</h3>
+          <p class="small">Participated in a hands‑on Linux workshop focused on basic <code>vi</code> editor commands.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Activities -->
+    <section id="achievements">
+      <div class="section-head">
+        <h2>Achievements & Activities</h2>
+        <span class="pill">Highlights</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="card padded">
+          <h3 style="margin-top:0">Achievements</h3>
+          <ul class="list">
+            <li class="small">Consistently ranked among top performers in academic assignments.</li>
+            <li class="small">Completed internship with positive feedback from mentors.</li>
+          </ul>
+        </div>
+        <div class="card padded">
+          <h3 style="margin-top:0">Extra‑curricular</h3>
+          <ul class="list">
+            <li class="small">Participated in college cultural events (Dancing).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <span class="pill">Let’s Connect</span>
+      </div>
+      <div class="contact-grid">
+        <form class="card padded" onsubmit="event.preventDefault();sendMessage();">
+          <div class="field">
+            <label class="small" for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" required>
+          </div>
+          <div class="field">
+            <label class="small" for="email">Your Email</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" required>
+          </div>
+          <div class="field">
+            <label class="small" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+          </div>
+          <button class="submit btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+          <p id="formStatus" class="small" style="margin:6px 0 0; color: var(--muted);"></p>
+        </form>
+
+        <div class="card padded">
+          <h3 style="margin-top:0">Reach Me</h3>
+          <div class="list">
+            <div><i class="fa-solid fa-envelope"></i> &nbsp; <a href="mailto:samruddhimalaghan22@gmail.com">samruddhimalaghan22@gmail.com</a></div>
+            <div><i class="fa-solid fa-phone"></i> &nbsp; <a href="tel:+918088828305">+91 80888 28305</a></div>
+            <div><i class="fa-solid fa-location-dot"></i> &nbsp; Mathrushree PG, Udipalya, Kanakapura Road, Bangalore 560082</div>
+          </div>
+          <hr style="border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 14px 0;">
+          <p class="small">Open to roles in front‑end development, web design, and internships that help me grow.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Samruddhi R Malaghan </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle: open a simple quick menu
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click', () => {
+      const open = document.querySelector('.nav-links');
+      if (!open) return;
+      if (getComputedStyle(open).display === 'none') {
+        open.style.display = 'flex';
+        open.style.flexDirection = 'column';
+        open.style.position = 'absolute';
+        open.style.top = '58px';
+        open.style.right = '4%';
+        open.style.background = 'rgba(20,22,28,.98)';
+        open.style.padding = '10px';
+        open.style.border = '1px solid rgba(255,255,255,.08)';
+        open.style.borderRadius = '12px';
+        open.style.boxShadow = 'var(--shadow)';
+      } else {
+        open.removeAttribute('style');
+      }
+    });
+
+    // Basic contact form UX (no backend)
+    function sendMessage() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if (!name || !email || !message) {
+        status.textContent = 'Please fill out all fields.';
+        return;
+      }
+      // Compose mailto link
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+      window.location.href = `mailto:samruddhimalaghan22@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent = 'Opening your email app…';
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for same‑page links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
